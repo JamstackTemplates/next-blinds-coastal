@@ -1,69 +1,100 @@
-# JamstackTemplates Next.js starter
+# Cove & Louvre Shading — coastal blinds, sheers and shutters
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js website for a window-furnishings studio that measures, supplies and installs roller
+blinds, sheer curtains and plantation shutters. Visitors compare the three side by side, browse a
+fabric and finish guide, learn how the free measure-and-quote visit works, and send a
+measure-and-quote enquiry. The business, contact details and address are fictitious sample content.
 
-## Build your website
+The design is a "window schedule and swatch book": draughting sheets with title blocks and dimension
+lines, pinked linen swatches on a brass screw post, and late-afternoon light falling through louvres
+onto timber floors. Type is Young Serif (display), Instrument Sans (body) and IBM Plex Mono
+(annotations), all self-hosted from `@fontsource` under the SIL Open Font License. The five main pages
+and the home-page Light Test Window use generated coastal photographs with matching light and dark
+compositions in `public/images/`. Technical drawings, swatches and the shopfront use inline SVG
+drawn for this site.
 
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
-
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
+Local development needs Node 24 or later: run `npm ci`, then `npm run dev`.
 
 ## Pages
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Bay-window hero, the Light Test Window, the swatch fan, the room plan, the measure steps and the showroom |
+| `/compare/` | Static Light Test Window triptych, the window schedule (comparison table) and a spec sheet per family |
+| `/fabrics/` | Opacity ladder, openness loupes, the filterable swatch rail, shutter finishes and salt-air care |
+| `/measure-and-quote/` | The five steps, how to measure, what's on the quote, where we measure and FAQs |
+| `/contact/` | Measure-and-quote enquiry (hosted form or email), message checklist, hours and map |
+| `/404.html` | "This page is behind the blind." |
 
-## Make it yours
+## Where to edit
 
-| File | Owns |
+| What you want to change | File and field |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| Business name | `site.config.json` → `name` (header, footer, title, metadata, structured data and the shopfront fascia all read it) |
+| Meta description | `site.config.json` → `description` |
+| Email, phone, showroom address, "Find us" sentence, service area, hours | `content/business.ts` → `publicEmail`, `publicPhone`, `showroomAddress`, `findUs`, `serviceArea`, `openingSchedule` (blank optional values hide the corresponding details) |
+| Time zone for open-now and today's hours | `site.config.json` → `timeZone` |
+| Products: prices, lead times, availability, ratings, rooms | `content/products.ts` → `products` |
+| Product family names, summaries, schedule "Operation" row | `content/products.ts` → `families` |
+| Fabrics: stock, colourways, care | `content/fabrics.ts` → `fabrics` |
+| Shutter paint finishes | `content/fabrics.ts` → `shutterFinishes` |
+| Rating, opacity and child-safety labels | `content/products.ts` → `ratingLabels`, `childSafetyLabels`; `content/fabrics.ts` → `opacityLabels` |
+| Guide-price note | `components/price-note.tsx` |
+| Home headline and introduction | `content/business.ts` → `headline`, `introduction` (one plain string each; the last word of the headline is set in italic automatically) |
+| Hero and Light Test Window photographs | `public/images/` → matching `-light.webp` and `-dark.webp` files per scene |
+| Home room tags | `app/page.tsx` → `RoomPlan rooms` (`name`, `hint`, position) |
+| Page copy, headings, FAQs, checklist, calls to action | the route's `app/**/page.tsx`, in page order |
+| Compare field labels ("Lead time", "NOT TAKING ORDERS"…) | `app/compare/page.tsx` → `specLabels` and the `WindowSchedule labels` |
+| Swatch-rail filter labels | `app/fabrics/page.tsx` → `FabricRail labels` |
+| Navigation | `components/site-header.tsx` (`nav`) and `components/site-footer.tsx` |
+| Colours, textures and fonts | `app/tailwind.input.css` (light, media-dark and explicit-dark token blocks) and `app/layout.tsx` (font imports) |
+| Structured data (HomeGoodsStore) | `lib/structured-data.ts`, derived from `content/` |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+Family values on the window schedule — rating ranges, the lowest "from" price, the shortest–longest
+lead time, the largest size — are derived from the products in `lib/catalogue.ts`, so you only edit
+products. `npm test` validates the catalogue and names the item to fix: duplicate or non-URL-safe
+IDs, ratings outside 1–5, non-positive prices or sizes, lead-time ranges the wrong way round, fabrics
+pointing at unknown or shutter products, finishes pointing at non-shutter products, `opennessPct` on a
+non-sunscreen fabric, unavailable products or out-of-stock fabrics without a note, and products with
+no fabric or finish.
 
-## Appearance and optional local-business features
+Keep the labelled lines in `showroomAddress` in order: Street, Locality, Region, Postcode, Country.
+Region and Postcode can have empty values. `openingSchedule` accepts entries such as
+`Tu-Fr 09:00–17:00; Sa 09:00–14:00`. Omit a day to mark it closed, or leave the entire string blank
+to hide the opening hours.
 
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
+### Common edits
 
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+- **A fabric is back in stock:** in `content/fabrics.ts`, set `seafoam-voile`'s `inStock: true` and
+  delete its `stockNote`. Its tag on Fabrics changes to "In stock" and it's still counted under the
+  Sheer filter.
+- **A product is taking orders again:** in `content/products.ts`, set `shutter-aluminium-89`'s
+  `available: true` and delete its `note`. The hatched overlay and "NOT TAKING ORDERS" stamp disappear
+  from Compare.
+- **A price changes:** edit `guidePriceFrom` (whole dollars, installed, for a 1200 × 1500 mm window).
+  The product row, the Light Test Window list, the family "from" price on the schedule and the
+  structured-data offers all update.
+
+## Behaviour
+
+- **Light Test Window** (`components/light-test-window.tsx`): family tabs are a radio group that swaps
+  the fitted window and rating panel with CSS `:checked`, so it works without JavaScript at half open.
+  With JavaScript the tilt-rod slider lowers the roller, draws the sheer or closes the louvres, and the
+  floor light pattern follows. Arrow keys work on both controls, and transitions stop under reduced
+  motion. When replacing the room photographs, match the position of the glass and floor in both
+  files, then update `.light-test-glass` and `.light-test-sun` in `app/tailwind.input.css` to align the
+  overlays. Compare shows a static illustrated triptych.
+- **Swatch rail** (`components/fabric-rail.tsx`): opacity chips and a wet-areas toggle, an `aria-live`
+  count and the filter mirrored in the URL (`/fabrics/#rail?opacity=sheer&wet=1`). Without JavaScript,
+  every fabric is shown grouped under its opacity. Each card's anchor is its fabric ID.
+- **Room plan** (`components/room-plan.tsx`): from 768px with JavaScript, room tags open callouts on the
+  plan; otherwise each room is a `<details>` list.
+- **Open now and today's hours** (`components/open-badge.tsx`, `components/hours-table.tsx`): computed in
+  the browser in the configured time zone and refreshed every minute. Static output says "See showroom hours".
+  Same-day intervals only; overnight hours fail validation.
+- **Contact** uses full-document navigation in and out, renders the hosted Jamstacks form only when a
+  site ID is configured, and always shows the email with a copy button. Measures, quotes and installs
+  are always worded as enquiries.
 
 ## Public configuration
 
@@ -159,8 +190,4 @@ node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs 
 node --test jamstacks/config.test.mjs
 ```
 
-Before publication: replace neutral content and shell; validate industry data/schema and all links;
-choose licensed fonts; verify both themes/base-path/embed states; create a neutral 1200×630 public/og.png
-from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
-confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
-link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+`public/og.png` is a text-free crop of the bay-window art, so it suits any business using this design. `app/icon.svg` is the louvred-window mark.

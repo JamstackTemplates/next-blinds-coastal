@@ -1,0 +1,388 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your window furnishings business in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The neighbourhoods or region where you offer in-home measures."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Showroom address",
+        "description": "Shown on your website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "AU"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Showroom hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "content/business.ts": "6867c84fe6bf9589d916497b5c9c5c35bcb8f27384d9b2bc3475be1ac469ce3c",
+    "site.config.json": "41d24276a3cabb3c4338428a716239c85e22b37515f87e0ffb70d5cf275930be"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Choose how the light comes in.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Roller blinds, sheer curtains and plantation shutters, measured and fitted for homes that face the sun and the salt air. Compare them side by side, feel the fabrics, then ask us for a free measure and quote.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@coveandlouvre.com.au\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(02) 5550 0418\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Northern Beaches and the Lower North Shore\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Street: Shop 4, 22 East Esplanade\\nLocality: Manly\\nRegion: NSW\\nPostcode: 2095\\nCountry: AU\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Street: (?<street>[^\\n]+)\\nLocality: (?<city>[^\\n]+)\\nRegion: (?<region>[^\\n]+)\\nPostcode: (?<postal>[^\\n]+)\\nCountry: (?<country>[^\\n]+)",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ],
+            "prefix": "Street: ",
+            "empty": "Street:"
+          },
+          {
+            "fields": [
+              "address.addressLocality"
+            ],
+            "prefix": "Locality: ",
+            "empty": "Locality:"
+          },
+          {
+            "fields": [
+              "address.addressRegion"
+            ],
+            "prefix": "Region: ",
+            "empty": "Region:"
+          },
+          {
+            "fields": [
+              "address.postalCode"
+            ],
+            "prefix": "Postcode: ",
+            "empty": "Postcode:"
+          },
+          {
+            "fields": [
+              "address.addressCountry"
+            ],
+            "prefix": "Country: ",
+            "empty": "Country:"
+          }
+        ],
+        "separator": "\n",
+        "unlessEmpty": [
+          "address.streetAddress",
+          "address.addressLocality",
+          "address.addressRegion",
+          "address.postalCode",
+          "address.addressCountry"
+        ],
+        "empty": ""
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Tu-Fr 09:00–17:00; Sa 09:00–14:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu-Fr (?<weekdays>\\d{2}:\\d{2}–\\d{2}:\\d{2}); Sa (?<saturday>\\d{2}:\\d{2}–\\d{2}:\\d{2})",
+        "fields": {
+          "tuesday": "weekdays",
+          "wednesday": "weekdays",
+          "thursday": "weekdays",
+          "friday": "weekdays",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"Find us: two minutes’ walk from Manly Wharf, on the harbour side of the Esplanade.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    }
+  ]
+}

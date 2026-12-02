@@ -17,7 +17,10 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
+`content/business.ts` holds the portal setup literals for the homepage headline and introduction,
+email, phone, showroom address, service area and hours. The name, description and time zone come
+from `site.config.json`. Refresh the review hashes in `jamstacks/setup.json` and `jamstacks/config.json`
+after editing a setup literal in this template. When building a
 site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior.
@@ -32,10 +35,25 @@ the surrounding words as their own literal. Don't add `id` or `data-*` attribute
 ids are for anchors and accessibility only. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Keep the provisioner's
+config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
+
+## File ownership (this site)
+
+- `content/products.ts`: families, products, rating and child-safety labels. `content/fabrics.ts`:
+  fabrics, shutter finishes, opacity labels. `lib/catalogue.ts` validates both and derives the
+  window-schedule family values; never type family values by hand.
+- Page copy lives in `app/page.tsx`, `app/compare/page.tsx`, `app/fabrics/page.tsx`,
+  `app/measure-and-quote/page.tsx`, `app/contact/page.tsx` and `app/not-found.tsx`. Field labels for
+  Compare and the swatch rail are passed in from those page files.
+- `components/art/` holds the SVG artwork (bay window, fitted window, scenes, technical drawings,
+  weaves, dividers, icons). Art never contains business-specific text; the shopfront fascia name is
+  live HTML in `components/showroom.tsx`.
+- The guide-price note is the single literal in `components/price-note.tsx`; show it wherever a
+  price appears. Measures, quotes and installs are enquiries; `tests/content.test.ts` rejects
+  booking or purchase wording.
 
 ## Styling: Tailwind CSS v4
 

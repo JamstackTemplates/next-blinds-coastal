@@ -1,0 +1,22 @@
+{
+  "templateId": "next-blinds-coastal",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "2eb1f955c7591673c28dd6fdd2444e0a32c8d5ec01850ea371d3b75cc13df3b2",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 156444
+    },
+    {
+      "mode": "dark",
+      "sha256": "1add6ead967197eb4db9f49f57218c66f9439fb7602b3f8310b6f02b6483f75f",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 150439
+    }
+  ]
+}
